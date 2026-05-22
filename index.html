@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO 최적화 메타 태그 -->
+  <title>설악과 바다의 도시, 속초 - 스마트 여행 플래너</title>
+  <meta name="description" content="아름다운 강원도 속초시의 설악산, 동해바다, 맛있는 먹거리를 탐색하고 나만의 완벽한 1박2일, 2박3일 여행 일정을 실시간 지도로 계획해 보세요.">
+  <meta name="keywords" content="속초, 속초여행, 속초플래너, 여행계획, 설악산, 울산바위, 속초해수욕장, 속초아이, 속초중앙시장, 영금정, 아바이마을">
+  <meta property="og:title" content="설악과 바다의 도시, 속초 - 스마트 여행 플래너">
+  <meta property="og:description" content="나만의 여행 일정을 지도로 확인하며 쉽게 짜는 속초 가이드 & 플래너!">
+  <meta property="og:image" content="assets/sokcho_hero.png">
+  <meta property="og:type" content="website">
+  
+  <!-- 파비콘 (기본 브라우저 대응용) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌊</text></svg>">
+
+  <!-- Font Awesome Icons CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Leaflet.js (오픈스트리트맵 지도 라이브러리) CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" 
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" 
+        crossorigin="" />
+        
+  <!-- 커스텀 스타일시트 -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 1. 헤더 영역 (스티키 & 글래스모피즘 네비게이션) -->
+  <header id="main-header">
+    <a href="#" class="logo">
+      <i class="fa-solid fa-water"></i> SO KCHO <span class="logo-sub">속초여행</span>
+    </a>
+    
+    <nav>
+      <ul class="nav-links" id="nav-menu">
+        <li><a href="#home" class="active" id="nav-home">홈</a></li>
+        <li><a href="#explore" id="nav-explore">명소 탐색</a></li>
+        <li><a href="#planner" id="nav-planner">나만의 플래너</a></li>
+        <li><a href="#courses" id="nav-courses">추천 코스</a></li>
+      </ul>
+    </nav>
+    
+    <div class="header-actions">
+      <!-- 테마 토글 스위치 -->
+      <button class="theme-switch" id="theme-btn" aria-label="다크 모드 전환">
+        <div class="theme-switch-toggle" id="theme-icon">
+          <i class="fa-solid fa-sun" style="color: #f59e0b;"></i>
+        </div>
+      </button>
+      
+      <!-- 모바일 햄버거 메뉴 -->
+      <button class="burger" id="burger-menu" aria-label="메뉴 열기">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 2. 메인 콘텐츠 영역 -->
+  <main>
+  
+    <!-- [SECTION 1] 홈 / 히어로 섹션 -->
+    <section id="home">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i class="fa-solid fa-sparkles"></i> 강원도 대표 힐링 도시
+        </div>
+        <h1>산, 바다, 온천 그리고 맛있는 <span>속초여행</span></h1>
+        <p class="hero-lead">
+          웅장한 설악산의 비경과 동해바다의 푸른 숨결이 살아 숨 쉬는 곳. 복잡한 계획은 내려두고, 실시간 지도와 테마 코스로 누구나 쉽게 속초 여행을 완성해 보세요.
+        </p>
+        <div class="hero-buttons">
+          <a href="#planner" class="btn-primary"><i class="fa-solid fa-route"></i> 일정 만들기</a>
+          <a href="#explore" class="btn-secondary"><i class="fa-solid fa-compass"></i> 명소 둘러보기</a>
+        </div>
+      </div>
+      
+      <div class="hero-visual">
+        <img src="assets/sokcho_hero.png" alt="속초의 설악산과 아름다운 동해 바다 전경" class="hero-img-bg">
+        <div class="hero-overlay-card">
+          <div class="hero-overlay-info">
+            <h3>강원도 속초시</h3>
+            <p>설악산 울산바위와 동해 비경</p>
+          </div>
+          <!-- 가상 실시간 속초 날씨 위젯 -->
+          <div class="weather-widget">
+            <span class="weather-icon" id="weather-ico"><i class="fa-solid fa-cloud-sun"></i></span>
+            <span id="weather-temp">21°C</span>
+            <span id="weather-desc">맑고 쾌적함</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- [SECTION 2] 속초 명소 탐색 (Explore) -->
+    <section id="explore">
+      <div class="section-title">
+        <h2>어디로 떠나고 싶으신가요?</h2>
+        <p>자연, 문화, 식도락까지 속초의 보석 같은 관광지들을 쉽고 빠르게 탐색해 보세요.</p>
+      </div>
+      
+      <!-- 필터 및 검색 바 -->
+      <div class="filter-container">
+        <div class="filter-tabs" id="category-tabs">
+          <button class="filter-tab active" data-category="all">전체</button>
+          <button class="filter-tab" data-category="nature">산/자연</button>
+          <button class="filter-tab" data-category="beach">바다/해변</button>
+          <button class="filter-tab" data-category="food">맛집/시장</button>
+          <button class="filter-tab" data-category="culture">문화/감성</button>
+        </div>
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="search-input" placeholder="어디로 가고 싶으신가요?">
+        </div>
+      </div>
+      
+      <!-- 명소 카드 그리드 -->
+      <div class="place-grid" id="places-grid-container">
+        <!-- JS로 동적 주입 -->
+      </div>
+    </section>
+
+    <!-- [SECTION 3] 지도를 활용한 인터랙티브 플래너 (Planner) -->
+    <section id="planner">
+      <div class="section-title">
+        <h2>나만의 속초 여행 플래너</h2>
+        <p>마음에 드는 장소를 추가하고 지도 위에서 최적의 동선과 여행 일정을 구성해 보세요.</p>
+      </div>
+      
+      <div class="planner-container">
+        <!-- 왼쪽: 일정 편집기 사이드바 -->
+        <div class="planner-sidebar glass-panel">
+          <div class="planner-header-row">
+            <div class="planner-title-group">
+              <h3>나의 여행 코스</h3>
+              <p>원하는 장소를 클릭하여 순서를 조정하세요</p>
+            </div>
+            <!-- 여행 일수 변경 -->
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <label for="trip-duration-select" style="font-size: 0.8rem; font-weight: 700; color: var(--text-secondary);">기간:</label>
+              <select id="trip-duration-select" style="padding: 0.3rem 0.6rem; border-radius: 6px; border: 1px solid var(--card-border); background: var(--bg-color); font-weight: 600; font-size: 0.85rem;">
+                <option value="1">1일 코스</option>
+                <option value="2" selected>1박 2일</option>
+                <option value="3">2박 3일</option>
+              </select>
+            </div>
+          </div>
+          
+          <!-- Day 선택 탭 -->
+          <div class="planner-days-tabs" id="day-tabs-container">
+            <!-- JS로 동적 주입 (Day 1, Day 2 등) -->
+          </div>
+          
+          <!-- 일정 목록 드랍 영역 -->
+          <div class="planner-list-container" id="planner-items-list">
+            <!-- 비어 있을 때 상태 (JS 처리) -->
+            <div class="planner-empty-state">
+              <i class="fa-solid fa-map-pin"></i>
+              <p>아직 추가된 장소가 없습니다.<br>위의 '명소 탐색'에서 <strong>[일정에 추가]</strong> 버튼을 눌러보세요!</p>
+            </div>
+          </div>
+          
+          <!-- 플래너 하단 유틸리티 버튼 -->
+          <div class="planner-footer-actions">
+            <button class="btn-secondary" id="clear-plan-btn">
+              <i class="fa-solid fa-trash-can"></i> 전체 비우기
+            </button>
+            <button class="btn-primary" id="save-plan-btn">
+              <i class="fa-solid fa-share-nodes"></i> 일정 공유하기
+            </button>
+          </div>
+        </div>
+        
+        <!-- 오른쪽: 실시간 동선 연동 지도 -->
+        <div class="planner-map-wrapper">
+          <div id="map"></div>
+          <div class="map-floating-card glass-panel">
+            <i class="fa-solid fa-location-crosshairs" style="color: var(--primary);"></i>
+            <span>동선 실시간 최적화 중</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- [SECTION 4] 추천 큐레이션 코스 (Curated Courses) -->
+    <section id="courses">
+      <div class="section-title">
+        <h2>속초 전문가가 제안하는 추천 코스</h2>
+        <p>계획 짜기 고민되시나요? 현지 큐레이터가 엄선한 테마별 베스트 루트를 바로 나의 플래너로 불러오세요.</p>
+      </div>
+      
+      <div class="course-grid" id="courses-container">
+        <!-- JS로 동적 주입 -->
+      </div>
+    </section>
+  
+  </main>
+
+  <!-- 3. 푸터 영역 -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-logo">
+        <i class="fa-solid fa-water"></i> SOKCHO
+      </div>
+      <p>아름다운 설악산과 시원한 동해바다가 맞이하는 힐링 관광도시, 강원도 속초시 웹 애플리케이션</p>
+      <ul class="footer-links">
+        <li><a href="#home">홈</a></li>
+        <li><a href="#explore">명소 탐색</a></li>
+        <li><a href="#planner">여행 플래너</a></li>
+        <li><a href="#courses">추천 코스</a></li>
+      </ul>
+      <p class="copyright">© 2026 Smart Sokcho Planner. All rights reserved. Designed for Premium Web Experience.</p>
+    </div>
+  </footer>
+
+  <!-- 4. 모달 디테일 팝업 다이얼로그 -->
+  <div class="modal-overlay" id="detail-modal">
+    <div class="modal-content glass-panel">
+      <button class="modal-close" id="modal-close-btn" aria-label="닫기">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <img src="" alt="" class="modal-hero-img" id="modal-img">
+      <div class="modal-body">
+        <div class="modal-header-info">
+          <span class="badge" id="modal-badge">카테고리</span>
+          <h3 class="modal-title" id="modal-title">관광지명</h3>
+          <p id="modal-short-desc" style="font-weight: 600; color: var(--primary); font-size: 0.95rem;"></p>
+        </div>
+        
+        <p class="modal-desc" id="modal-description">상세 설명이 들어갑니다.</p>
+        
+        <div class="modal-meta-grid">
+          <div class="modal-meta-item">
+            <span class="modal-meta-label"><i class="fa-solid fa-clock"></i> 추천 소요시간</span>
+            <span class="modal-meta-val" id="modal-duration">2시간</span>
+          </div>
+          <div class="modal-meta-item">
+            <span class="modal-meta-label"><i class="fa-solid fa-wand-magic-sparkles"></i> 여행 꿀팁</span>
+            <span class="modal-meta-val" id="modal-tips">팁 정보</span>
+          </div>
+        </div>
+        
+        <div class="modal-tags" id="modal-tags-container">
+          <!-- 해시태그 -->
+        </div>
+        
+        <div style="margin-top: 2rem; display: flex; justify-content: flex-end; gap: 0.8rem;">
+          <button class="btn-secondary" id="modal-close-action-btn">닫기</button>
+          <button class="btn-primary" id="modal-add-plan-btn"><i class="fa-solid fa-plus"></i> 일정에 추가</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. 스크립트 로딩 -->
+  <!-- Leaflet.js JavaScript -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" 
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" 
+          crossorigin=""></script>
+          
+  <!-- 로컬 데이터 및 핵심 앱 로직 -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
